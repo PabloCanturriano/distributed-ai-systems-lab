@@ -25,6 +25,8 @@ defaults:
 
 jobs:
   preflight:
+    outputs:
+      foundation_run: ${{ steps.source.outputs.foundation_run }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -32,6 +34,7 @@ jobs:
       actions: read
     steps:
       - name: Require reviewed main source
+        id: source
         env:
           SOURCE_REF: ${{ github.ref }}
           SOURCE_SHA: ${{ github.sha }}
@@ -43,8 +46,10 @@ jobs:
           test "$SOURCE_REF" = refs/heads/main
           [[ "$VERSION" =~ ^v0\.[0-9]+\.[0-9]+-rc\.[1-9][0-9]*$ ]]
           test "${#VERSION}" -le 64
-          gh api "repos/$GH_REPO/actions/workflows/foundation.yml/runs?head_sha=$SOURCE_SHA&event=push&per_page=20" \
-            --jq '[.workflow_runs[] | select(.head_sha == env.SOURCE_SHA)] | sort_by(.updated_at) | last | .status == "completed" and .conclusion == "success"' | grep -qx true
+          foundation_run=$(gh api "repos/$GH_REPO/actions/workflows/foundation.yml/runs?head_sha=$SOURCE_SHA&event=push&per_page=20" \
+            --jq '[.workflow_runs[] | select(.head_sha == env.SOURCE_SHA)] | sort_by(.updated_at) | last | if .status == "completed" and .conclusion == "success" then .id else empty end')
+          [[ "$foundation_run" =~ ^[0-9]+$ ]]
+          printf 'foundation_run=%s\n' "$foundation_run" >> "$GITHUB_OUTPUT"
 
   prepare:
     needs: preflight
@@ -57,7 +62,10 @@ jobs:
           - runner: ubuntu-24.04-arm
             architecture: arm64
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 45
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -67,16 +75,23 @@ jobs:
         with:
           node-version: '24.22.3'
           package-manager-cache: false
+      - name: Download only the successful main foundation candidate
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.preflight.outputs.foundation_run }}
+          name: foundation-candidate-${{ matrix.architecture }}-${{ github.sha }}
+          path: ${{ runner.temp }}/foundation-candidate
       - name: Install checksum-pinned scanners
         run: bash scripts/install-release-scanners.sh "$RUNNER_TEMP/release-tools"
       - name: Scan Git history with exact reviewed documentation exclusions
         run: |
           mkdir -p artifacts/release-candidate
           "$RUNNER_TEMP/release-tools/gitleaks" git . --redact=100 --ignore-gitleaks-allow --no-banner --report-format json --report-path artifacts/release-candidate/secrets.json
-      - name: Build, inventory and require image gates
+      - name: Verify source-bound images and refresh every release gate
         env:
           VERSION: ${{ inputs.version }}
-        run: TRIVY_BIN="$RUNNER_TEMP/release-tools/trivy" node scripts/prepare-release.mjs "$VERSION" artifacts/release-candidate
+        run: TRIVY_BIN="$RUNNER_TEMP/release-tools/trivy" node scripts/prepare-release.mjs "$VERSION" artifacts/release-candidate "$RUNNER_TEMP/foundation-candidate"
       - name: Preserve only bounded candidate artifacts
         if: ${{ always() }}
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -193,7 +208,16 @@ jobs:
           package-manager-cache: false
       - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
         with:
-          pattern: '*-${{ github.sha }}'
+          pattern: release-*-${{ github.sha }}
+          path: artifacts/release-candidate
+          merge-multiple: true
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: published-manifest-${{ github.sha }}
+          path: artifacts/release-candidate
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          pattern: published-journey-*-${{ github.sha }}
           path: artifacts/release-candidate
           merge-multiple: true
       - name: Create evaluation release only after both real journeys pass

@@ -1,8 +1,8 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync, createReadStream } from 'node:fs';
-import { resolve, join, sep } from 'node:path';
-import { createHash } from 'node:crypto';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { resolve, join } from 'node:path';
 import { releasePlan } from './release-policy.mjs';
+import { verifyPreparedCandidate } from './release-candidate.mjs';
 
 const [version, artifacts, revision, ...extra] = process.argv.slice(2);
 if (!artifacts || extra.length)
@@ -26,31 +26,22 @@ const run = (command, args) =>
     maxBuffer: 64 * 1024 * 1024,
     timeout: 600000,
   });
+if (
+  run('git', ['status', '--porcelain']).trim() ||
+  run('git', ['rev-parse', 'HEAD']).trim() !== revision
+)
+  throw Error(
+    'Publication source must be committed, clean and match the reviewed revision',
+  );
 const manifests = [];
 for (const architecture of ['amd64', 'arm64']) {
   const root = resolve(artifacts, architecture);
-  const manifest = JSON.parse(
-    readFileSync(join(root, 'manifest.json'), 'utf8'),
+  const manifest = await verifyPreparedCandidate(
+    root,
+    version,
+    revision,
+    architecture,
   );
-  if (
-    manifest.revision !== revision ||
-    manifest.version !== version ||
-    manifest.architecture !== architecture ||
-    manifest.registry !== plan.registry ||
-    manifest.blocked?.length !== 0 ||
-    JSON.stringify(manifest.images?.map((x) => x.role)) !==
-      JSON.stringify(plan.roles)
-  )
-    throw Error('Unapproved or mismatched release candidate');
-  for (const [name, digest] of Object.entries(manifest.checksums)) {
-    const path = resolve(root, name);
-    if (!path.startsWith(root + sep) || !/^[a-f0-9]{64}$/.test(digest))
-      throw Error('Invalid artifact identity');
-    const hash = createHash('sha256');
-    for await (const chunk of createReadStream(path)) hash.update(chunk);
-    if (hash.digest('hex') !== digest)
-      throw Error('Release artifact checksum mismatch');
-  }
   for (const item of manifest.images) {
     if (
       !manifest.checksums[`${item.role}.tar`] ||

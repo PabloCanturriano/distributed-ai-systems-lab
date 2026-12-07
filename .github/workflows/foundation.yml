@@ -39,11 +39,12 @@ jobs:
     name: PostgreSQL, images, Compose and Kafka
     needs: checks
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24.22.3'
@@ -71,15 +72,33 @@ jobs:
       - run: npm run evaluate:workflow
       - run: npm run test:quickstart
 
+      - name: Prepare source-bound candidate after all application checks
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        run: |
+          bash scripts/install-release-scanners.sh "$RUNNER_TEMP/release-tools"
+          mkdir -p artifacts/release-candidate
+          "$RUNNER_TEMP/release-tools/gitleaks" git . --redact=100 --ignore-gitleaks-allow --no-banner --report-format json --report-path artifacts/release-candidate/secrets.json
+          version=$(node -p "require('./docs/release/gates.json').targetVersion")
+          TRIVY_BIN="$RUNNER_TEMP/release-tools/trivy" node scripts/prepare-release.mjs "$version" artifacts/release-candidate
+      - name: Preserve source-bound candidate and bounded failure reports
+        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: foundation-candidate-amd64-${{ github.sha }}
+          path: artifacts/release-candidate/
+          if-no-files-found: ignore
+          retention-days: 7
+
   kafka-client:
     name: Native client, relay and consumer on Linux ARM64
     needs: checks
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 30
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24.22.3'
@@ -104,6 +123,23 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run evaluate:workflow
       - run: npm run test:quickstart
+
+      - name: Prepare source-bound candidate after all application checks
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        run: |
+          bash scripts/install-release-scanners.sh "$RUNNER_TEMP/release-tools"
+          mkdir -p artifacts/release-candidate
+          "$RUNNER_TEMP/release-tools/gitleaks" git . --redact=100 --ignore-gitleaks-allow --no-banner --report-format json --report-path artifacts/release-candidate/secrets.json
+          version=$(node -p "require('./docs/release/gates.json').targetVersion")
+          TRIVY_BIN="$RUNNER_TEMP/release-tools/trivy" node scripts/prepare-release.mjs "$version" artifacts/release-candidate
+      - name: Preserve source-bound candidate and bounded failure reports
+        if: ${{ always() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: foundation-candidate-arm64-${{ github.sha }}
+          path: artifacts/release-candidate/
+          if-no-files-found: ignore
+          retention-days: 7
 
   foundation:
     name: Foundation gate

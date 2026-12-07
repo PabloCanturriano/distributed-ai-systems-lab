@@ -39,7 +39,7 @@ const run = (command, args) =>
 const notes = resolve(artifacts, 'release-notes.md');
 writeFileSync(
   notes,
-  `Evaluation candidate for local use. Not a production or security-supported service.\n\nSource: ${revision}\n\nUse the immutable image references in the attached manifest. Review the documented limitations, image findings and per-architecture package/license bundles before use.\n`,
+  `Evaluation candidate for local use. Not a production or security-supported service.\n\nSource: ${revision}\n\nUse the immutable image references in the attached manifest. Node is a project-built 24.22.3 security-backport runtime, not an unmodified official binary. Review the documented limitations, image findings and per-architecture package/license/source bundles before use.\n\nThe pinned upstream service recipe has known high/critical findings accepted solely for local evaluation. The exact reviewed inventory and fresh per-architecture reports are included under upstream/ in the evidence bundles; new findings block preparation. This acceptance does not apply to project-owned runtime images.\n`,
 );
 const bundles = [];
 for (const architecture of ['amd64', 'arm64']) {

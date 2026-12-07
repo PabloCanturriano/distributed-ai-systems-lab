@@ -27,6 +27,7 @@ export function collectImageNotices({
     },
   ],
 } = {}) {
+  let nativeBuild = null;
   const files = new Map(),
     packages = [],
     skippedLinks = [];
@@ -95,6 +96,26 @@ export function collectImageNotices({
         }
       }
       if (pkg.name === '@confluentinc/kafka-javascript') {
+        const buildManifest = join(path, 'build/native-build.json');
+        if (existsSync(buildManifest)) {
+          const build = JSON.parse(readFileSync(buildManifest, 'utf8'));
+          if (
+            build.profile !== 'source-built-kafka-v1' ||
+            build.schemaVersion !== 1 ||
+            createHash('sha256')
+              .update(
+                readFileSync(
+                  join(path, 'build/Release/confluent-kafka-javascript.node'),
+                ),
+              )
+              .digest('hex') !== build.addonSha256
+          )
+            throw Error('Native build identity mismatch');
+          nativeBuild = build;
+          notices.push(
+            ...legalFiles(join(path, 'build/native-notices'), path, true),
+          );
+        }
         const native = join(path, 'deps/librdkafka');
         if (existsSync(native)) notices.push(...legalFiles(native, path, true));
       }
@@ -131,6 +152,11 @@ export function collectImageNotices({
   if (osDocs && existsSync('/opt')) legalFiles('/opt', '/opt', true);
   if (existsSync('/app/third-party/licenses'))
     legalFiles('/app/third-party/licenses', '/app/third-party/licenses', true);
+  if (existsSync('/usr/local/share/node-openssl-notices'))
+    legalFiles(
+      '/usr/local/share/node-openssl-notices',
+      '/usr/local/share/node-openssl-notices',
+    );
   for (const path of baseFiles)
     if (existsSync(path) && lstatSync(path).isFile()) capture(path, path);
   const runtimeInventory = existsSync('/app/runtime-inventory.json')
@@ -171,6 +197,7 @@ export function collectImageNotices({
   return {
     schemaVersion: 1,
     runtimeInventory,
+    nativeBuild,
     osPackages,
     packages,
     files: [...files.values()],

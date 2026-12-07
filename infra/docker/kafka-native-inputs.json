@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "client": {
+    "version": "1.11.0",
+    "resolved": "https://registry.npmjs.org/@confluentinc/kafka-javascript/-/kafka-javascript-1.11.0.tgz",
+    "integrity": "sha512-DKv7bvUiT60UlBEBNYq54v8kKaRlN/zMhZFTtkjm/qXDxiUSkiEP1JQRncr2I9QEa9Tq51kuDTyVnR4ZQFzmMw=="
+  },
+  "toolchain": "node:24.22.3-bookworm@sha256:49f7adaf9f1574bc45c20ea317139b39a59d7e758d0e93745e112fd85cb42623",
+  "sources": [
+    {
+      "name": "zstd",
+      "version": "1.6.0",
+      "url": "https://github.com/facebook/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz",
+      "sha256": "2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8",
+      "size": 2564432,
+      "recipe": "deps/librdkafka/mklove/modules/configure.libzstd",
+      "previousVersion": "1.5.7",
+      "previousSha256": "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3",
+      "recipeSha256": "5bc11e7fdc0dee223ead13c9a69c0ef1165d5751b00c8611954afe27bad966ee"
+    },
+    {
+      "name": "openssl",
+      "version": "3.5.10",
+      "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+      "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+      "size": 53337293,
+      "recipe": "deps/librdkafka/mklove/modules/configure.libssl",
+      "previousVersion": "3.5.8",
+      "previousSha256": "a8f84a39918ec6415ce765d9b429d313ba97b8143169c172e734b9514464f5b2",
+      "recipeSha256": "f4a8ff9ea946ae231e035e09a364ff2ac0b86d89093a1bc882889266430eceb0"
+    },
+    {
+      "name": "curl",
+      "version": "8.23.0",
+      "url": "https://curl.se/download/curl-8.23.0.tar.gz",
+      "sha256": "e3de77cfa6367083c776a26647fc9f633b538c06c3baa73d931a252ac8f72b49",
+      "size": 4465093,
+      "recipe": "deps/librdkafka/mklove/modules/configure.libcurl",
+      "previousVersion": "8.22.0",
+      "previousSha256": "d54dd598bf05927a726deb38df31c6a255ba83ff1de57c5d1464dac3ed8f44a1",
+      "recipeSha256": "0608912118c320464ca716764f99b0e130bb04ead191a3454bdf47b740592924"
+    },
+    {
+      "name": "zlib",
+      "version": "1.4",
+      "url": "https://zlib.net/fossils/zlib-1.4.tar.gz",
+      "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+      "size": 1507140,
+      "recipe": "deps/librdkafka/mklove/modules/configure.zlib",
+      "previousVersion": "1.3.2",
+      "previousSha256": "bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16",
+      "recipeSha256": "769d70e192903aa3b720fd45387eb7fc35ff6469cca9eec8f795299179aea28c"
+    }
+  ],
+  "vendorFiles": {
+    "deps/librdkafka/mklove/modules/configure.base": "1b9432713648972dc2498dcc0441777f4fa6dd1e706dd0c5b0899b386e400fb0",
+    "deps/librdkafka.gyp": "98a141f218d6935d754a3baee70e4828d8ec392b7d8c4f7b085a7d1485f717ae",
+    "binding.gyp": "a35f31d72e055c4dd280449d9c0a501068d0f13765d8e4fb1dece6e10b3d8f1c",
+    "util/configure.js": "3d6fc1a5024a08c5736f2b18da6a68dfef13732c0bc72a9f0ecf25a51225e508"
+  },
+  "expectedFeatures": [
+    "gzip",
+    "snappy",
+    "ssl",
+    "sasl",
+    "regex",
+    "lz4",
+    "sasl_plain",
+    "sasl_scram",
+    "plugins",
+    "zstd",
+    "sasl_oauthbearer",
+    "http",
+    "oidc"
+  ]
+}

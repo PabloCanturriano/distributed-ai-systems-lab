@@ -1,3 +1,4 @@
+import { dockerBuildTimeout } from './docker-build-timeout.mjs';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -10,7 +11,8 @@ const env = { ...process.env, LAB_API_PORT: '0' };
 const prefix = ['compose', '--project-name', project, '--file', 'compose.yaml'];
 const docker = (args, timeout = 30_000) =>
   exec('docker', args, { env, timeout, maxBuffer: 20 * 1024 * 1024 });
-const compose = (args, timeout) => docker([...prefix, ...args], timeout);
+const compose = (args, timeout) =>
+  docker([...prefix, ...args], dockerBuildTimeout(args, timeout));
 const hash = (value) => createHash('sha256').update(value).digest('hex');
 const httpScenario = readFileSync(
   new URL('./ticket-http-scenario.mjs', import.meta.url),

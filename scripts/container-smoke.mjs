@@ -1,3 +1,4 @@
+import { dockerBuildTimeout } from './docker-build-timeout.mjs';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -9,7 +10,10 @@ const containers = [];
 const images = [];
 
 async function docker(args, timeout = 20_000) {
-  return exec('docker', args, { timeout, maxBuffer: 10 * 1024 * 1024 });
+  return exec('docker', args, {
+    timeout: dockerBuildTimeout(args, timeout),
+    maxBuffer: 10 * 1024 * 1024,
+  });
 }
 
 async function waitFor(check, description) {
@@ -126,8 +130,13 @@ try {
       assert.equal(runtime.profile,'filtered-node-glibc-v1');
       assert.ok(runtime.osPackages.length >= 4);
       assert.equal(runtime.nodeVersions.node,process.versions.node);
+      assert.equal(runtime.nodeBuild.profile,'node-zstd-openssl-backport-v1');
+      assert.equal(runtime.nodeBuild.officialBinary,false);
+      assert.equal(process.versions.openssl,'3.5.10');
+      assert.ok(fs.existsSync('/usr/local/share/node-openssl-notices/LICENSE.txt'));
+      assert.equal(runtime.nodeBuild.upstreamPatch,'0c9d297531a9f15a717ff24604afc0843b3b1427');
       assert.match(fs.readFileSync('/usr/share/common-licenses/LGPL-2.1','utf8'),/GNU LESSER GENERAL PUBLIC LICENSE/);
-      for(const path of ['/bin/sh','/bin/bash','/usr/bin/apt','/usr/bin/dpkg-query','/usr/local/lib/node_modules/corepack']) assert.equal(fs.existsSync(path),false,path+' must be excluded');
+      for(const path of ['/bin/sh','/bin/bash','/usr/bin/apt','/usr/bin/dpkg-query','/usr/bin/nasm','/tmp/node-openssl-nasm','/usr/local/lib/node_modules/corepack']) assert.equal(fs.existsSync(path),false,path+' must be excluded');
       for (const path of ['/usr/local/lib/node_modules/npm', '/usr/local/bin/npm', '/usr/local/bin/npx', '/usr/local/bin/yarn', '/usr/local/bin/yarnpkg']) {
         assert.equal(fs.existsSync(path), false, path + ' must be absent from runtime');
       }

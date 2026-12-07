@@ -1,3 +1,4 @@
+import { dockerBuildTimeout } from './docker-build-timeout.mjs';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -76,7 +77,8 @@ async function docker(args, timeout = 40000) {
     maxBuffer: 20 * 1024 * 1024,
   });
 }
-const compose = (args, timeout) => docker([...composePrefix, ...args], timeout);
+const compose = (args, timeout) =>
+  docker([...composePrefix, ...args], dockerBuildTimeout(args, timeout));
 async function cli(args) {
   const result = await compose(
     ['run', '--rm', '--no-deps', '-T', 'cli', ...args, '--json'],

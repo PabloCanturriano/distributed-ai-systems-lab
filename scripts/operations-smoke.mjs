@@ -1,3 +1,4 @@
+import { dockerBuildTimeout } from './docker-build-timeout.mjs';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -26,7 +27,7 @@ function docker(args, timeout = 40000, input) {
   return p;
 }
 const compose = (args, timeout, input) =>
-    docker([...prefix, ...args], timeout, input),
+    docker([...prefix, ...args], dockerBuildTimeout(args, timeout), input),
   captured = [];
 const actor = (service, code, args = [], input) =>
   compose(

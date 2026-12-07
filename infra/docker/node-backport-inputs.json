@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "version": "24.22.3",
+  "abi": "137",
+  "toolchain": "node:24.22.3-bookworm@sha256:49f7adaf9f1574bc45c20ea317139b39a59d7e758d0e93745e112fd85cb42623",
+  "inputs": [
+    {
+      "name": "node-v24.22.3.tar.xz",
+      "url": "https://nodejs.org/dist/v24.22.3/node-v24.22.3.tar.xz",
+      "sha256": "48ca3aa8a9b02133356922ef4fc80200e00598c80a4ef446f7c39a459222593d",
+      "size": 56764640
+    },
+    {
+      "name": "SHASUMS256.txt",
+      "url": "https://nodejs.org/dist/v24.22.3/SHASUMS256.txt",
+      "sha256": "06d17307d84ec057dd2783863f12cb228c9273f9424b330532e4e3699f5d47c9",
+      "size": 3171
+    },
+    {
+      "name": "zstd-security.patch",
+      "url": "https://github.com/meta/zstd/commit/0c9d297531a9f15a717ff24604afc0843b3b1427.patch",
+      "sha256": "90921df445d34a802175cb32e929ff93b3d5037ed25342abd55980e2e217622b",
+      "size": 4807
+    }
+  ],
+  "patchedFile": "deps/zstd/lib/decompress/zstd_decompress_block.c",
+  "originalSha256": "9cb8bcb07aeb87e4717a9c8a86d20832dc525dde2c1b72efdaaab7c937f43b87",
+  "patchedSha256": "8b926462567512c2c71fbcfe4d53fa991821720dd666e6fb23f9ca01692762d1",
+  "upstreamPatch": "0c9d297531a9f15a717ff24604afc0843b3b1427"
+}

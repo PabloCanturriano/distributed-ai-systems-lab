@@ -1,6 +1,6 @@
 # ADR-0009: filtered Node runtime from the existing pinned image
 
-Status: proposed implementation refinement within the accepted Node/glibc container architecture; exact-patch approval is required before commits. No service, dependency version, privilege, network destination, HTTP/event contract or delivery guarantee changes.
+Status: approved implementation refinement within the accepted Node/glibc container architecture; exact patch approved and published on 2026-11-27 in `251f11c`. No service, dependency version, privilege, network destination, HTTP/event contract or delivery guarantee changes.
 
 ## Decision
 

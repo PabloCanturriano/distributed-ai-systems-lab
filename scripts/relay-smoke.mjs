@@ -1,3 +1,4 @@
+import { dockerBuildTimeout } from './docker-build-timeout.mjs';
 // Trusted local integration operator. Secrets are read inside their existing jobs only.
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
@@ -25,7 +26,7 @@ const docker = (args, timeout = 40000, input) => {
   return pending;
 };
 const compose = (args, timeout, input) =>
-  docker([...prefix, ...args], timeout, input);
+  docker([...prefix, ...args], dockerBuildTimeout(args, timeout), input);
 const oneShot = (service, code, args = [], timeout, input) =>
   compose(
     [

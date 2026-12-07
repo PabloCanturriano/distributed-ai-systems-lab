@@ -46,6 +46,37 @@ function prepare(root, dockerfile) {
     '/etc/os-release',
     '/etc/debian_version',
   ]);
+  const nodeBuildPath = '/app/node-backport.json';
+  const nodeBuild = existsSync(nodeBuildPath)
+    ? JSON.parse(readFileSync(nodeBuildPath, 'utf8'))
+    : null;
+  if (nodeBuild) {
+    if (nodeBuild.profile !== 'node-zstd-openssl-backport-v1')
+      throw Error('Unreviewed Node build');
+    if (
+      createHash('sha256')
+        .update(readFileSync('/usr/local/bin/node'))
+        .digest('hex') !== nodeBuild.binarySha256
+    )
+      throw Error('Node backport binary mismatch');
+    if (
+      nodeBuild.nodeVersions.openssl !== process.versions.openssl ||
+      !nodeBuild.opensslUpdate?.notices?.length
+    )
+      throw Error('OpenSSL runtime identity mismatch');
+    for (const file of nodeBuild.opensslUpdate.notices) {
+      if (
+        !/^\/usr\/local\/share\/node-openssl-notices\/[a-z0-9._-]+$/i.test(
+          file.path,
+        ) ||
+        createHash('sha256').update(readFileSync(file.path)).digest('hex') !==
+          file.sha256
+      )
+        throw Error('OpenSSL legal text identity mismatch');
+      selected.add(file.path);
+    }
+    selected.add(nodeBuildPath);
+  }
   for (const path of parseSharedLibraries(
     execFileSync('ldd', ['/usr/local/bin/node'], { encoding: 'utf8' }),
   )) {
@@ -146,6 +177,7 @@ function prepare(root, dockerfile) {
         sourceImage,
         architecture: process.arch === 'x64' ? 'amd64' : 'arm64',
         nodeVersions: process.versions,
+        nodeBuild,
         osPackages,
         files,
       },

@@ -1,3 +1,4 @@
+import { dockerBuildTimeout } from './docker-build-timeout.mjs';
 import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -30,7 +31,7 @@ function docker(args, timeout = 40000, input) {
   return pending;
 }
 const compose = (args, timeout, input) =>
-  docker([...prefix, ...args], timeout, input);
+  docker([...prefix, ...args], dockerBuildTimeout(args, timeout), input);
 const oneShot = (service, code, args = [], input) =>
   compose(
     [

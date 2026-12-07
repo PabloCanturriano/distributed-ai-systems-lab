@@ -42,17 +42,58 @@ RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund --workspace=@lab/cli
 FROM manifests AS operations-dependencies
 RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund --workspace=@lab/operations
 
+# A pinned native toolchain is used only at build time; no lifecycle hooks run.
+FROM node:24.22.3-bookworm@sha256:49f7adaf9f1574bc45c20ea317139b39a59d7e758d0e93745e112fd85cb42623 AS kafka-native-build
+WORKDIR /app
+COPY --from=worker-dependencies /app/ /app/
+COPY infra/docker/prepare-kafka-native.mjs infra/docker/kafka-native-policy.mjs infra/docker/kafka-native-inputs.json /tmp/
+RUN node /tmp/prepare-kafka-native.mjs fetch
+RUN --network=none node /tmp/prepare-kafka-native.mjs configure
+COPY infra/docker/prepare-kafka-archive.mjs /tmp/
+COPY infra/docker/native-curl-version.c /app/node_modules/@confluentinc/kafka-javascript/src/lab-native-curl-version.c
+RUN --network=none node /tmp/prepare-kafka-archive.mjs
+RUN --network=none node /tmp/prepare-kafka-native.mjs build
+COPY infra/docker/retain-native-version-symbol.mjs /tmp/
+RUN --network=none node /tmp/retain-native-version-symbol.mjs
+RUN --network=none node /tmp/prepare-kafka-native.mjs verify
+COPY infra/docker/native-version-probe.c infra/docker/verify-kafka-symbols.mjs /tmp/
+RUN --network=none node /tmp/verify-kafka-symbols.mjs
+
+FROM scratch AS kafka-native-evidence
+COPY --from=kafka-native-build /app/native-build/ /
+
 FROM worker-dependencies AS relay-dependencies
-COPY infra/docker/prepare-kafka-native.mjs /tmp/prepare-kafka-native.mjs
-RUN node /tmp/prepare-kafka-native.mjs
+COPY --from=kafka-native-build /app/node_modules/@confluentinc/kafka-javascript /app/node_modules/@confluentinc/kafka-javascript
+
+# Same Node release/ABI with the narrowly scoped upstream Zstandard backport.
+FROM node:24.22.3-bookworm@sha256:49f7adaf9f1574bc45c20ea317139b39a59d7e758d0e93745e112fd85cb42623 AS node-backport-build
+COPY infra/docker/prepare-node-backport.mjs infra/docker/node-backport-inputs.json infra/docker/kafka-native-policy.mjs infra/docker/zstd-window-regression.c /tmp/
+RUN node /tmp/prepare-node-backport.mjs fetch
+RUN --network=none node /tmp/prepare-node-backport.mjs patch
+RUN --network=none node /tmp/prepare-node-backport.mjs build
+RUN --network=none node /tmp/prepare-node-backport.mjs verify
+
+# Retain unchanged compiler/V8 outputs while updating the static OpenSSL dependency.
+FROM node-backport-build AS node-security-build
+COPY infra/docker/prepare-node-openssl.mjs infra/docker/node-openssl-inputs.json /tmp/
+RUN node /tmp/prepare-node-openssl.mjs fetch
+RUN --network=none node /tmp/prepare-node-openssl.mjs configure
+RUN --network=none node /tmp/prepare-node-openssl.mjs build
+RUN --network=none node /tmp/prepare-node-openssl.mjs verify
+
+FROM scratch AS node-backport-evidence
+COPY --from=node-security-build /node-evidence/ /
 
 FROM node:24.22.3-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS runtime-files
+COPY --from=node-security-build /node-runtime/ /
 COPY infra/docker/prepare-runtime.mjs /tmp/prepare-runtime.mjs
 COPY infra/docker/Dockerfile /tmp/source.Dockerfile
 RUN node /tmp/prepare-runtime.mjs /runtime-root /tmp/source.Dockerfile
 
 # Export only the retained filesystem: excluded tools are absent from every layer.
 FROM scratch AS runtime
+LABEL org.opencontainers.image.source="https://github.com/PabloCanturriano/distributed-ai-systems-lab" \
+      org.opencontainers.image.description="Local evaluation lab with project-built Node Zstandard security backport"
 COPY --from=runtime-files /runtime-root/ /
 ENV NODE_ENV=production APP_MODE=local
 ENV PATH=/usr/local/bin

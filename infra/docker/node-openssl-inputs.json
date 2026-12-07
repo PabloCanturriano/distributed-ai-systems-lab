@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "nodeVersion": "24.22.3",
+  "abi": "137",
+  "toolchain": "node:24.22.3-bookworm@sha256:49f7adaf9f1574bc45c20ea317139b39a59d7e758d0e93745e112fd85cb42623",
+  "source": {
+    "name": "openssl-3.5.10.tar.gz",
+    "version": "3.5.10",
+    "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+    "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+    "size": 53337293
+  },
+  "nasm": {
+    "amd64": {
+      "name": "nasm_2.16.01-1_amd64.deb",
+      "version": "2.16.01",
+      "url": "https://deb.debian.org/debian/pool/main/n/nasm/nasm_2.16.01-1_amd64.deb",
+      "sha256": "0180693ad5d2da8b36e7d73b9b596dc3e9f900238e3de699976c0576875b878f",
+      "size": 405156
+    },
+    "arm64": {
+      "name": "nasm_2.16.01-1_arm64.deb",
+      "version": "2.16.01",
+      "url": "https://deb.debian.org/debian/pool/main/n/nasm/nasm_2.16.01-1_arm64.deb",
+      "sha256": "291e7bd6c76358bc44f0a5b5dae2320f3d63f6a1da004d70b3f024de5f5fa493",
+      "size": 386692
+    }
+  },
+  "generators": [
+    {
+      "path": "deps/openssl/config/Makefile",
+      "sha256": "33fcf0b96cd166ce27a97c40337af9c211b81a1e5dbe72b3003af161f96df28d"
+    },
+    {
+      "path": "deps/openssl/config/generate_gypi.pl",
+      "sha256": "15ac978b112cdf2190b12f42b1a28a0db024ab2532844ee4d558bee1c1679e96"
+    },
+    {
+      "path": "deps/openssl/config/generate_headers.pl",
+      "sha256": "196d451f8ea2ff5c0b568098f7d3e3b85e2352d359fb28530969a8955fc32052"
+    }
+  ],
+  "targets": ["linux-aarch64", "linux-x86_64", "generate_headers"]
+}

@@ -1,6 +1,6 @@
 # ADR-0010: source-built Kafka native runtime
 
-Status: proposed; architecture approval required before implementation.
+Status: architecture approved by the owner on 2026-11-27; implementation and validation in progress. Exact implementation-patch review remains required before code commits.
 
 ## Problem
 

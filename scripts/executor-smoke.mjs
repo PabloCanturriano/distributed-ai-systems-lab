@@ -1,3 +1,4 @@
+import { dockerBuildTimeout } from './docker-build-timeout.mjs';
 // The only mutations here are ordinary HTTP submissions and scoped service
 // lifecycle operations. Database inspection is read-only; no operator completes jobs.
 import assert from 'node:assert/strict';
@@ -29,7 +30,7 @@ function docker(args, timeout = 40000, input) {
   return pending;
 }
 const compose = (args, timeout, input) =>
-  docker([...prefix, ...args], timeout, input);
+  docker([...prefix, ...args], dockerBuildTimeout(args, timeout), input);
 const oneShot = (service, code, args = [], input) =>
   compose(
     [

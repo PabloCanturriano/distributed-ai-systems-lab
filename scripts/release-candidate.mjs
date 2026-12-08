@@ -4,9 +4,22 @@ import {
   lstatSync,
   realpathSync,
 } from 'node:fs';
-import { resolve, join, sep, isAbsolute } from 'node:path';
+import { resolve, join, sep, isAbsolute, basename } from 'node:path';
 import { createHash } from 'node:crypto';
 import { releasePlan } from './release-policy.mjs';
+
+export function verifySourceArchives(directory, manifest) {
+  for (const input of manifest.sources ?? manifest.inputs) {
+    // Kafka exports URL basenames, while Node exports explicit archive names.
+    const filename = manifest.sources ? basename(input.url) : input.name;
+    if (!/^[A-Za-z0-9][A-Za-z0-9.+_~-]*$/.test(filename ?? ''))
+      throw Error('Invalid source evidence filename');
+    const bytes = readFileSync(join(directory, filename));
+    if (createHash('sha256').update(bytes).digest('hex') !== input.sha256)
+      throw Error('Source evidence checksum mismatch: ' + filename);
+  }
+}
+
 export async function verifyPreparedCandidate(
   directory,
   version,

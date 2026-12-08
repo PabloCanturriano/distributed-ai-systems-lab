@@ -19,6 +19,10 @@ Publication requires all of the following:
 
 ## Artifact paths and verification
 
+The release review record is backed by the [Foundation run for the single-build candidate](https://github.com/PabloCanturriano/distributed-ai-systems-lab/actions/runs/48102241111). Both native jobs passed the application checks. The preserved artifacts contain 16 passing application-image vulnerability and notice reviews, 16 SBOMs, 12 upstream scans matching the approved inventory, and four verified Kafka source archives per architecture. The Node provenance check passed for all 16 built images. The four local Node source archives were independently verified against the image's ARM64 provenance.
+
+The first hosted preparation stopped at the Kafka source checksum step because it used a component identifier as the on-disk filename. The verifier now uses the exported URL basename for Kafka and the declared archive filename for Node. Closing the review record leaves the next exact-SHA Foundation run responsible for packaging and verifying every source archive and rechecking both architectures. Release preparation refreshes the scans and verifies the archived images before protected publication.
+
 Image archives are bound to checksummed manifests and the source SHA. Publication loads and verifies both architectures before the first registry mutation. Each role receives an explicit version tag and a multi-platform manifest; `published-manifest.json` records immutable digest references. No `latest` tag is created and existing Git release tags are not moved.
 
 The published-image journey must pull those references anonymously on both native architectures and run both tenant demos, stable duplicate receipts and stopped-executor recovery from new volumes. The application roles use only the published images; the tiny pinned broker initialization image is still built locally from the source-controlled bootstrap script. No host npm install or model credential is required by that journey.

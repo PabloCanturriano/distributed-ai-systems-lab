@@ -12,7 +12,10 @@ import { createHash } from 'node:crypto';
 import { releasePlan, assessReleaseImage } from './release-policy.mjs';
 import { assessUpstreamImage } from './upstream-release-policy.mjs';
 import { assessNodeBuild } from './node-release-policy.mjs';
-import { verifyPreparedCandidate } from './release-candidate.mjs';
+import {
+  verifyPreparedCandidate,
+  verifySourceArchives,
+} from './release-candidate.mjs';
 
 const [version, destination, reuseDirectory, ...extra] = process.argv.slice(2);
 if (!destination || extra.length)
@@ -339,17 +342,7 @@ for (const [target, folder, expected] of [
       )
         throw Error('Node OpenSSL notice mismatch');
   }
-  for (const input of actual.sources ?? actual.inputs)
-    if (
-      createHash('sha256')
-        .update(
-          readFileSync(
-            join(output, 'sources', input.name ?? input.url.split('/').pop()),
-          ),
-        )
-        .digest('hex') !== input.sha256
-    )
-      throw Error('Source evidence checksum mismatch');
+  verifySourceArchives(join(output, 'sources'), actual);
 }
 if (!blocked.length && !reused)
   for (const image of images)

@@ -10,3 +10,34 @@ test('prepared artifacts reject changed source, missing archives and corrupt byt
     ),
   ).toEqual(['source', 'bytes', 'missing']);
 });
+
+test('verifies the exported filenames for both native and Node source archives', () => {
+  const code = `
+    import assert from 'node:assert/strict';
+    import { createHash } from 'node:crypto';
+    import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+    import { tmpdir } from 'node:os';
+    import { join } from 'node:path';
+    import { verifySourceArchives } from './scripts/release-candidate.mjs';
+
+    const directory = mkdtempSync(join(tmpdir(), 'lab-source-archives-'));
+    try {
+      const sha256 = createHash('sha256').update('archive').digest('hex');
+      const native = { sources: [
+        { name: 'zstd', url: 'https://example.invalid/zstd-1.6.0.tar.gz', sha256 },
+      ] };
+      const node = { inputs: [
+        { name: 'zstd-security.patch', url: 'https://example.invalid/upstream.patch', sha256 },
+      ] };
+      writeFileSync(join(directory, 'zstd-1.6.0.tar.gz'), 'archive');
+      writeFileSync(join(directory, 'zstd-security.patch'), 'archive');
+      verifySourceArchives(directory, native);
+      verifySourceArchives(directory, node);
+      writeFileSync(join(directory, 'zstd-1.6.0.tar.gz'), 'changed');
+      assert.throws(() => verifySourceArchives(directory, native), /Source evidence checksum mismatch/);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  `;
+  execFileSync(process.execPath, ['--input-type=module', '-e', code]);
+});

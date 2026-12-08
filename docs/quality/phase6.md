@@ -74,3 +74,11 @@ The proposed workflow reuses checksummed Foundation images for the exact source 
 - All 17 local acceptance controls and 59 criteria passed, including the real Kafka, crash recovery and collector-outage scenarios. The three reviewer quickstart checks passed with cleanup. The reports share implementation digest `6eab1e639fc823260ace977e52a2d173ef678eba94c7190d453dcf0722d994c5`. The approved source commits are `f45f24c` and `6de4c10`.
 
 The OpenSSL build step recompiled V8 and took 129 minutes and 32 seconds on ARM64 with the original Node build already cached. On a cold build both compiler stages share the 180-minute build budget. Cold execution on hosted AMD64 and ARM64 and the artifact reuse path still require verification. The project release gates and anonymous published-image journeys remain open.
+
+## Single-build candidate verification
+
+On 2026-12-08 the approved candidate `d2888a7` completed local ARM64 verification. Node compiled once in 130 minutes and 9 seconds with the Zstandard and OpenSSL source corrections already applied. The final binary verified Node 24.22.3, ABI 137 and OpenSSL 3.5.10. Eight upstream Zstandard tests and five selected TLS and crypto tests passed. Default-trust HTTPS returned 200.
+
+All 17 acceptance commands and the three quickstart checks passed on implementation digest `14c3384c1b8fcb4c21124661943719b8a14daad3b711f5b2080dea9d691e4036`. An initial API liveness timeout and failures during a host suspension affected the aggregate attempts. The successful checks were retained separately against the same source digest. The quickstart verified cleanup.
+
+All eight project images passed the ARM64 notice, SBOM and provenance review. Trivy advisories updated on 2026-12-08 at 13:05 UTC also passed the image controls for those eight images and the approved upstream controls for all six pinned services on both architectures. The first hosted run of this candidate must still verify both native architectures and artifact reuse before public release.

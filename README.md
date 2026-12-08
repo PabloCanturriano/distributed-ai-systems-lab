@@ -8,9 +8,9 @@ An event-driven support backend that turns a ticket into a tenant-scoped, cited 
 
 - [Docker reviewer quickstart](docs/release/reviewer-quickstart.md) runs two tenant demos, repeats a request to verify a stable receipt, and recovers a queued ticket after restarting the executor.
 - [Architecture overview](docs/architecture/overview.md) explains the API, durable job state, outbox relay, Kafka consumer, and detached executor.
-- [Acceptance evidence](docs/quality/phase6.md#verification-on-2026-12-07) records the checks, results, and release status.
+- [Acceptance evidence](docs/quality/phase6.md#single-build-candidate-verification) records the checks, results, and release status.
 
-The source-built ARM64 candidate at commit `6de4c10` passed **17 acceptance controls and 59 criteria**, including real PostgreSQL and Kafka, failure recovery, and tracing. Its eight application images passed the local review with zero high or critical findings in the recorded scan. The public evaluation release is in preparation. [Release status](docs/release/publication.md)
+The source-built ARM64 candidate passed **17 acceptance controls**, including real PostgreSQL and Kafka, failure recovery, and tracing. Its eight application images passed the local review with zero high or critical findings in the recorded scan. The public evaluation release is in preparation. [Release status](docs/release/publication.md)
 
 ## Follow a ticket
 

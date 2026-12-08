@@ -29,12 +29,14 @@ const nodePin = JSON.parse(
 const source = '/node-source/node-v' + pin.nodeVersion;
 const evidence = '/node-evidence';
 const manifestPath = join(evidence, 'manifest.json');
-const base = JSON.parse(readFileSync(manifestPath));
-assert.equal(base.profile, 'node-zstd-backport-v1');
-assert.equal(base.nodeVersions.node, pin.nodeVersion);
-assert.equal(base.nodeVersions.modules, pin.abi);
-assert.equal(base.toolchain, pin.toolchain);
-assert.equal(base.upstreamPatch, nodePin.upstreamPatch);
+assert.equal(nodePin.version, pin.nodeVersion);
+assert.equal(nodePin.abi, pin.abi);
+assert.equal(nodePin.toolchain, pin.toolchain);
+const configureArguments = [
+  '--without-npm',
+  '--without-corepack',
+  '--prefix=/usr/local',
+];
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const run = (command, args, options = {}) =>
   execFileSync(command, args, {
@@ -176,13 +178,13 @@ if (mode === 'fetch') {
         nasm,
         generatedFiles,
         notices,
-        baseBinarySha256: base.binarySha256,
       },
       null,
       2,
     ) + '\n',
   );
 } else if (mode === 'build') {
+  run('./configure', configureArguments, { cwd: source });
   run('make', ['-j2', 'node'], { cwd: source });
 } else {
   const binary = join(source, 'out/Release/node');
@@ -207,13 +209,24 @@ if (mode === 'fetch') {
     '-e',
     "const a=require('node:assert/strict');a.ok(require('node:tls').rootCertificates.length>100);a.equal(typeof require('node:zlib').createZstdDecompress,'function');",
   ]);
+  mkdirSync('/node-runtime/usr/local/bin', { recursive: true });
+  mkdirSync('/node-runtime/app', { recursive: true });
   copyFileSync(binary, '/node-runtime/usr/local/bin/node');
+  copyFileSync(join(source, 'LICENSE'), '/node-runtime/usr/local/LICENSE');
+  copyFileSync(join(source, 'LICENSE'), join(evidence, 'LICENSE.node.txt'));
   const metadata = {
-    ...base,
+    schemaVersion: 1,
     profile: 'node-zstd-openssl-backport-v1',
+    officialBinary: false,
+    architecture: process.arch === 'x64' ? 'amd64' : 'arm64',
     nodeVersions: versions,
-    inputs: [...base.inputs, pin.source],
+    toolchain: pin.toolchain,
+    upstreamPatch: nodePin.upstreamPatch,
+    inputs: [...nodePin.inputs, pin.source],
+    patchedFile: nodePin.patchedFile,
+    patchedFileSha256: nodePin.patchedSha256,
     binarySha256: sha(readFileSync(binary)),
+    configureArguments,
     configSha256: sha(readFileSync(join(source, 'config.gypi'))),
     opensslUpdate: update,
   };

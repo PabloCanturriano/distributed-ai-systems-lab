@@ -66,15 +66,11 @@ FROM worker-dependencies AS relay-dependencies
 COPY --from=kafka-native-build /app/node_modules/@confluentinc/kafka-javascript /app/node_modules/@confluentinc/kafka-javascript
 
 # Same Node release/ABI with the narrowly scoped upstream Zstandard backport.
-FROM node:24.22.3-bookworm@sha256:49f7adaf9f1574bc45c20ea317139b39a59d7e758d0e93745e112fd85cb42623 AS node-backport-build
+FROM node:24.22.3-bookworm@sha256:49f7adaf9f1574bc45c20ea317139b39a59d7e758d0e93745e112fd85cb42623 AS node-security-build
 COPY infra/docker/prepare-node-backport.mjs infra/docker/node-backport-inputs.json infra/docker/kafka-native-policy.mjs infra/docker/zstd-window-regression.c /tmp/
 RUN node /tmp/prepare-node-backport.mjs fetch
 RUN --network=none node /tmp/prepare-node-backport.mjs patch
-RUN --network=none node /tmp/prepare-node-backport.mjs build
-RUN --network=none node /tmp/prepare-node-backport.mjs verify
-
-# Retain unchanged compiler/V8 outputs while updating the static OpenSSL dependency.
-FROM node-backport-build AS node-security-build
+# Apply both source corrections before configuring and compiling Node.
 COPY infra/docker/prepare-node-openssl.mjs infra/docker/node-openssl-inputs.json /tmp/
 RUN node /tmp/prepare-node-openssl.mjs fetch
 RUN --network=none node /tmp/prepare-node-openssl.mjs configure

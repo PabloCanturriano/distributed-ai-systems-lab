@@ -6,14 +6,11 @@ import {
   readdirSync,
   copyFileSync,
 } from 'node:fs';
-import { join, basename } from 'node:path';
+import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { verifyArchive } from './kafka-native-policy.mjs';
 const [mode, ...extra] = process.argv.slice(2);
-assert.ok(
-  ['fetch', 'patch', 'build', 'verify'].includes(mode) && !extra.length,
-);
+assert.ok(['fetch', 'patch'].includes(mode) && !extra.length);
 assert.equal(process.platform, 'linux');
 assert.ok(['arm64', 'x64'].includes(process.arch));
 const pin = JSON.parse(
@@ -29,7 +26,6 @@ const run = (cmd, args, options = {}) =>
     timeout: 10800000,
     ...options,
   });
-const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 mkdirSync(archives, { recursive: true });
 if (mode === 'fetch') {
   for (const item of pin.inputs) {
@@ -45,7 +41,7 @@ if (mode === 'fetch') {
     join(evidence, 'inputs.json'),
     JSON.stringify(pin, null, 2) + '\n',
   );
-} else if (mode === 'patch') {
+} else {
   for (const item of pin.inputs)
     verifyArchive(readFileSync(join(archives, item.name)), item.sha256);
   assert.ok(
@@ -113,66 +109,5 @@ if (mode === 'fetch') {
   copyFileSync(file, join(evidence, 'zstd_decompress_block.patched.c'));
   console.log(
     'Upstream Zstandard regression: original failed, exact patched source passed',
-  );
-} else if (mode === 'build') {
-  run(
-    './configure',
-    ['--without-npm', '--without-corepack', '--prefix=/usr/local'],
-    { cwd: source },
-  );
-  run('make', ['-j2', 'node'], { cwd: source });
-} else {
-  const binary = join(source, 'out/Release/node');
-  const versions = JSON.parse(
-    run(binary, ['-p', 'JSON.stringify(process.versions)'], {
-      stdio: ['ignore', 'pipe', 'pipe'],
-    }),
-  );
-  assert.equal(versions.node, pin.version);
-  assert.equal(versions.modules, pin.abi);
-  run(binary, [
-    '-e',
-    "const a=require('node:assert/strict');a.ok(require('node:tls').rootCertificates.length>100);a.equal(typeof require('node:zlib').createZstdDecompress,'function');",
-  ]);
-  verifyArchive(readFileSync(join(source, pin.patchedFile)), pin.patchedSha256);
-  mkdirSync('/node-runtime/usr/local/bin', { recursive: true });
-  mkdirSync('/node-runtime/app', { recursive: true });
-  copyFileSync(binary, '/node-runtime/usr/local/bin/node');
-  copyFileSync(join(source, 'LICENSE'), '/node-runtime/usr/local/LICENSE');
-  const metadata = {
-    schemaVersion: 1,
-    profile: 'node-zstd-backport-v1',
-    officialBinary: false,
-    architecture: process.arch === 'x64' ? 'amd64' : 'arm64',
-    nodeVersions: versions,
-    toolchain: pin.toolchain,
-    upstreamPatch: pin.upstreamPatch,
-    inputs: pin.inputs,
-    patchedFile: pin.patchedFile,
-    patchedFileSha256: pin.patchedSha256,
-    binarySha256: sha(readFileSync(binary)),
-    configureArguments: [
-      '--without-npm',
-      '--without-corepack',
-      '--prefix=/usr/local',
-    ],
-    configSha256: sha(readFileSync(join(source, 'config.gypi'))),
-  };
-  writeFileSync(
-    '/node-runtime/app/node-backport.json',
-    JSON.stringify(metadata, null, 2) + '\n',
-  );
-  writeFileSync(
-    join(evidence, 'manifest.json'),
-    JSON.stringify(metadata, null, 2) + '\n',
-  );
-  copyFileSync(join(source, 'config.gypi'), join(evidence, 'config.gypi'));
-  copyFileSync(join(source, 'LICENSE'), join(evidence, 'LICENSE.node.txt'));
-  console.log(
-    JSON.stringify({
-      event: 'node_backport_verified',
-      architecture: metadata.architecture,
-      binarySha256: metadata.binarySha256,
-    }),
   );
 }

@@ -5,7 +5,8 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
 const exec = promisify(execFile);
-const project = `lab-relay-${process.pid}-${Date.now()}`;
+const prebuiltProject = process.env.LAB_RELAY_PREBUILT_PROJECT;
+const project = prebuiltProject || `lab-relay-${process.pid}-${Date.now()}`;
 const env = { ...process.env, LAB_API_PORT: '0' };
 const prefix = [
   'compose',
@@ -138,7 +139,7 @@ try {
   await compose(
     [
       'up',
-      '--build',
+      prebuiltProject ? '--no-build' : '--build',
       '--detach',
       '--wait',
       '--wait-timeout',

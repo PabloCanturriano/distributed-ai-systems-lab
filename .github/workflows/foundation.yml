@@ -93,7 +93,9 @@ jobs:
     name: Native client, relay and consumer on Linux ARM64
     needs: checks
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 240
+    timeout-minutes: 330
+    env:
+      LAB_RELAY_PREBUILT_PROJECT: lab-relay-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -109,6 +111,11 @@ jobs:
           docker compose version
       # Docker drivers use built-ins; the final workflow evaluation builds host workspaces.
       - run: npm run test:kafka-client
+      - name: Build ARM64 relay images with plain progress
+        timeout-minutes: 240
+        run: |
+          docker compose --progress plain --project-name "$LAB_RELAY_PREBUILT_PROJECT" \
+            --file compose.yaml --profile messaging build --with-dependencies api relay
       - run: npm run test:relay
       - run: npm run test:consumer
       - run: npm run test:executor

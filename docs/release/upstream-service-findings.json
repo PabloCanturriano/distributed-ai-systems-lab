@@ -1,25 +1,26 @@
 {
   "schemaVersion": 1,
-  "reviewDate": "2026-12-07",
+  "reviewDate": "2026-12-10",
   "scope": "Unmodified pinned upstream services for local evaluation only; not project-owned runtime images",
   "ownerDecision": "accepted-local-evaluation-only",
-  "advisoryDatabaseUpdatedAt": "2026-12-07T13:03:22.937858219Z",
+  "ownerDecisionDate": "2026-12-10",
+  "advisoryDatabaseUpdatedAt": "2026-12-10T19:09:16.908625157Z",
   "images": {
     "prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06": {
       "arm64": {
-        "imageId": "sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06",
-        "reportSha256": "d29672702b5c46cf8e47b15c3bf290e0dedbce0fd51a1aa1b53df0ed404b774f",
+        "imageId": "sha256:7f85376d84dfaa45cefabdd37f9fc76ed8498301252223ff393f030e8e48a873",
+        "reportSha256": "8e93e9774aa1a20e50522bcd1ad1ccc7599a944f9e54cb232676926920fbdad5",
         "counts": {
-          "UNKNOWN": 2,
+          "UNKNOWN": 18,
           "HIGH": 2,
           "MEDIUM": 4
         }
       },
       "amd64": {
         "imageId": "sha256:9bd9cbec4bd4f33bb6ccedf8c25a5132f8e7b2fb158c9a223a54485e4332e962",
-        "reportSha256": "8f8be45e3925c959195fb028717ef5962787ad9070690321c384a92b64323f78",
+        "reportSha256": "e83d68a69ccbde77ed380c8758e47a8850ae7faa90a96fb3581c34631f8edcd3",
         "counts": {
-          "UNKNOWN": 2,
+          "UNKNOWN": 18,
           "HIGH": 2,
           "MEDIUM": 4
         }
@@ -27,76 +28,76 @@
     },
     "cr.jaegertracing.io/jaegertracing/jaeger:2.23.0@sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e": {
       "arm64": {
-        "imageId": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e",
-        "reportSha256": "b988139dbae44468b3ffae0da8f3d09c586d31362a20e6c9b9e76fad7b1b805a",
+        "imageId": "sha256:b524babbc0d8a9b18b1e3bdd2326de04ce9dae6a13fdadd0372276f85f833e8d",
+        "reportSha256": "c3329162b395f93d6382b3aefa563ea27ee4262dce0cfc69da64bf4ccd800be8",
         "counts": {
           "HIGH": 13,
           "MEDIUM": 15,
           "LOW": 10,
-          "UNKNOWN": 1
+          "UNKNOWN": 9
         }
       },
       "amd64": {
         "imageId": "sha256:d8dac2a2526477f12f21f193e656347afb88ea58ff76a95f9b1c7fbb8966dbf1",
-        "reportSha256": "d6f0787f8758597e782d7f649016515f60dd513edccd1872dc65055b56a06b2c",
+        "reportSha256": "2b9299c53a5dff57defc5f86d02a25153d4779b7259ee95c14708ba9492c876b",
         "counts": {
           "HIGH": 13,
           "MEDIUM": 15,
           "LOW": 10,
-          "UNKNOWN": 1
+          "UNKNOWN": 9
         }
       }
     },
     "redis:8.10.3-trixie@sha256:7671653d5e27b7e1a4cee76b46e63753b36c75b475dc8fcd88d2d31143a258c2": {
       "arm64": {
-        "imageId": "sha256:7671653d5e27b7e1a4cee76b46e63753b36c75b475dc8fcd88d2d31143a258c2",
-        "reportSha256": "464c3baeedae8cea2aec4ca7f658fdb4326cd9256846681895c8d4d83b86827c",
+        "imageId": "sha256:ca89a71da5a9497562c66dc3f8c6f240225282de9d56e8a332992500bebbc49d",
+        "reportSha256": "dbce86327e6c839578fce7d67f0c667d5c8e6e8ee192ac9535f9f76e375f1acc",
         "counts": {
           "LOW": 82,
-          "HIGH": 51,
-          "MEDIUM": 75,
-          "UNKNOWN": 12
+          "HIGH": 53,
+          "MEDIUM": 76,
+          "UNKNOWN": 18
         }
       },
       "amd64": {
         "imageId": "sha256:1ec0367fba8e99b6c9e97954c9b9d1eaed4e1da4cf4778ba78eeed53d05baac9",
-        "reportSha256": "92c700a72e141281f9ddf0348d17e4755b6d8099678217d80843977697dc2a2f",
+        "reportSha256": "3efda2e68d2d78d9a833282eab688c75e2f63d5895d5ca134bf2e1c837df0aa9",
         "counts": {
           "LOW": 82,
-          "HIGH": 51,
-          "MEDIUM": 75,
-          "UNKNOWN": 12
+          "HIGH": 53,
+          "MEDIUM": 76,
+          "UNKNOWN": 18
         }
       }
     },
     "pgvector/pgvector:0.8.7-pg17-bookworm@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd": {
       "arm64": {
-        "imageId": "sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd",
-        "reportSha256": "fb2faf9915fce0af844098363a09159acf6b401609deeba04fe57ed376c9a76f",
+        "imageId": "sha256:ea96e1a928194d1e68177f53a4d05cf972ce6bbf2eeff6d7e94b447b95c6395c",
+        "reportSha256": "aba761b0c583bd178a2b4015b2ea9ba06b39a36b7a62f22bf9f0dae43aa23aaf",
         "counts": {
           "LOW": 215,
-          "HIGH": 123,
-          "MEDIUM": 266,
-          "UNKNOWN": 16,
+          "HIGH": 127,
+          "MEDIUM": 267,
+          "UNKNOWN": 36,
           "CRITICAL": 4
         }
       },
       "amd64": {
         "imageId": "sha256:8bce63b3aa8181e9c040468016e7df9c82fb9400c40df9e731752bed2965d8ef",
-        "reportSha256": "f641a7f3548be4f8d564aea3be52934f4bca8c3d6095ae64206ebc93e51ac18d",
+        "reportSha256": "0ee927b0d13e78d14e0a7d9784ea1ffb6db04603a2f4bf9cfe0e16618411c59d",
         "counts": {
           "LOW": 215,
-          "HIGH": 123,
-          "MEDIUM": 266,
-          "UNKNOWN": 16,
+          "HIGH": 127,
+          "MEDIUM": 267,
+          "UNKNOWN": 36,
           "CRITICAL": 4
         }
       }
     },
     "apache/kafka:4.4.0@sha256:833b867a9585a141da455dc2b57431c65cbccb27f11c91f694444cca9f777e0f": {
       "arm64": {
-        "imageId": "sha256:833b867a9585a141da455dc2b57431c65cbccb27f11c91f694444cca9f777e0f",
-        "reportSha256": "4abc841ab215be46151387541cffaa90fd9e027ac63dc7c40ccf08b2c77c7f95",
+        "imageId": "sha256:8e12eba3b69e43eeed26ccf9072d46f3fe38ce0c7f5ffe66d7d9b6198801f5cc",
+        "reportSha256": "2e7f6377927bf3675fab5fd928795db6bc531edba51012cace7f4d8190a7c556",
         "counts": {
           "CRITICAL": 1,
           "HIGH": 20,
@@ -106,7 +107,7 @@
       },
       "amd64": {
         "imageId": "sha256:106771d53c40556b88a51d942728f038a1edb99e69cd242faee9956516484da6",
-        "reportSha256": "bb7f29eed79c7aeb9faba753be9022a622873188d3ab5d83173d36a8ac97081a",
+        "reportSha256": "0f6f7f7ccca619f0eb578ce7f2b4bbf2de351d902d7cffdf81c640f84c93c667",
         "counts": {
           "CRITICAL": 1,
           "HIGH": 20,
@@ -117,14 +118,18 @@
     },
     "otel/opentelemetry-collector-contrib:0.166.0@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f": {
       "arm64": {
-        "imageId": "sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f",
-        "reportSha256": "23714a41d61175c33d1a0f91c44b591f1ed257858f08b54fce9593435dc6f5a0",
-        "counts": {}
+        "imageId": "sha256:fcff4c69325b60c1649b246ec790b1084cf5ea6060740d69082de4833dc06aae",
+        "reportSha256": "c871068473b65fd89a7ae6bb1189b882048e7c0ac0173a6a59c11c0501efebe1",
+        "counts": {
+          "UNKNOWN": 8
+        }
       },
       "amd64": {
         "imageId": "sha256:494c35ccd4ec77efd973caead47ce018e5890f08222232f5e4d7953944d2fd74",
-        "reportSha256": "0846a12a9960a38d92e5e1d95bea2bd5cd4654e247458862541006a96bdcf661",
-        "counts": {}
+        "reportSha256": "570d80d0d50330813c0e0e03a9783af180d73c4aa02b9193063085991aca7282",
+        "counts": {
+          "UNKNOWN": 8
+        }
       }
     }
   },
@@ -1379,6 +1384,54 @@
     },
     {
       "image": "pgvector/pgvector:0.8.7-pg17-bookworm@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd",
+      "id": "CVE-2026-136270",
+      "target": "os-pkgs",
+      "package": "libc-bin",
+      "version": "2.36-9+deb12u14",
+      "severity": "HIGH",
+      "fixedVersion": "2.36-9+deb12u15",
+      "primary": "https://avd.aquasec.com/nvd/cve-2026-136270",
+      "architectures": ["amd64", "arm64"],
+      "disposition": "accepted-known-upstream-finding-for-local-evaluation-only"
+    },
+    {
+      "image": "pgvector/pgvector:0.8.7-pg17-bookworm@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd",
+      "id": "CVE-2026-136270",
+      "target": "os-pkgs",
+      "package": "libc-l10n",
+      "version": "2.36-9+deb12u14",
+      "severity": "HIGH",
+      "fixedVersion": "2.36-9+deb12u15",
+      "primary": "https://avd.aquasec.com/nvd/cve-2026-136270",
+      "architectures": ["amd64", "arm64"],
+      "disposition": "accepted-known-upstream-finding-for-local-evaluation-only"
+    },
+    {
+      "image": "pgvector/pgvector:0.8.7-pg17-bookworm@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd",
+      "id": "CVE-2026-136270",
+      "target": "os-pkgs",
+      "package": "libc6",
+      "version": "2.36-9+deb12u14",
+      "severity": "HIGH",
+      "fixedVersion": "2.36-9+deb12u15",
+      "primary": "https://avd.aquasec.com/nvd/cve-2026-136270",
+      "architectures": ["amd64", "arm64"],
+      "disposition": "accepted-known-upstream-finding-for-local-evaluation-only"
+    },
+    {
+      "image": "pgvector/pgvector:0.8.7-pg17-bookworm@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd",
+      "id": "CVE-2026-136270",
+      "target": "os-pkgs",
+      "package": "locales",
+      "version": "2.36-9+deb12u14",
+      "severity": "HIGH",
+      "fixedVersion": "2.36-9+deb12u15",
+      "primary": "https://avd.aquasec.com/nvd/cve-2026-136270",
+      "architectures": ["amd64", "arm64"],
+      "disposition": "accepted-known-upstream-finding-for-local-evaluation-only"
+    },
+    {
+      "image": "pgvector/pgvector:0.8.7-pg17-bookworm@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd",
       "id": "CVE-2026-16742",
       "target": "os-pkgs",
       "package": "libsystemd-shared",
@@ -1612,7 +1665,7 @@
       "package": "bsdutils",
       "version": "1:2.38.1-5+deb12u3",
       "severity": "HIGH",
-      "fixedVersion": null,
+      "fixedVersion": "2.38.1-5+deb12u4",
       "primary": "https://avd.aquasec.com/nvd/cve-2026-53613",
       "architectures": ["amd64", "arm64"],
       "disposition": "accepted-known-upstream-finding-for-local-evaluation-only"
@@ -1624,7 +1677,7 @@
       "package": "libblkid1",
       "version": "2.38.1-5+deb12u3",
       "severity": "HIGH",
-      "fixedVersion": null,
+      "fixedVersion": "2.38.1-5+deb12u4",
       "primary": "https://avd.aquasec.com/nvd/cve-2026-53613",
       "architectures": ["amd64", "arm64"],
       "disposition": "accepted-known-upstream-finding-for-local-evaluation-only"
@@ -1636,7 +1689,7 @@
       "package": "libfdisk1",
       "version": "2.38.1-5+deb12u3",
       "severity": "HIGH",
-      "fixedVersion": null,
+      "fixedVersion": "2.38.1-5+deb12u4",
       "primary": "https://avd.aquasec.com/nvd/cve-2026-53613",
       "architectures": ["amd64", "arm64"],
       "disposition": "accepted-known-upstream-finding-for-local-evaluation-only"
@@ -1648,7 +1701,7 @@
       "package": "libmount1",
       "version": "2.38.1-5+deb12u3",
       "severity": "HIGH",
-      "fixedVersion": null,
+      "fixedVersion": "2.38.1-5+deb12u4",
       "primary": "https://avd.aquasec.com/nvd/cve-2026-53613",
       "architectures": ["amd64", "arm64"],
       "disposition": "accepted-known-upstream-finding-for-local-evaluation-only"
@@ -1660,7 +1713,7 @@
       "package": "libsmartcols1",
       "version": "2.38.1-5+deb12u3",
       "severity": "HIGH",
-      "fixedVersion": null,
+      "fixedVersion": "2.38.1-5+deb12u4",
       "primary": "https://avd.aquasec.com/nvd/cve-2026-53613",
       "architectures": ["amd64", "arm64"],
       "disposition": "accepted-known-upstream-finding-for-local-evaluation-only"
@@ -1672,7 +1725,7 @@
       "package": "libuuid1",
       "version": "2.38.1-5+deb12u3",
       "severity": "HIGH",
-      "fixedVersion": null,
+      "fixedVersion": "2.38.1-5+deb12u4",
       "primary": "https://avd.aquasec.com/nvd/cve-2026-53613",
       "architectures": ["amd64", "arm64"],
       "disposition": "accepted-known-upstream-finding-for-local-evaluation-only"
@@ -1684,7 +1737,7 @@
       "package": "mount",
       "version": "2.38.1-5+deb12u3",
       "severity": "HIGH",
-      "fixedVersion": null,
+      "fixedVersion": "2.38.1-5+deb12u4",
       "primary": "https://avd.aquasec.com/nvd/cve-2026-53613",
       "architectures": ["amd64", "arm64"],
       "disposition": "accepted-known-upstream-finding-for-local-evaluation-only"
@@ -1696,7 +1749,7 @@
       "package": "util-linux-extra",
       "version": "2.38.1-5+deb12u3",
       "severity": "HIGH",
-      "fixedVersion": null,
+      "fixedVersion": "2.38.1-5+deb12u4",
       "primary": "https://avd.aquasec.com/nvd/cve-2026-53613",
       "architectures": ["amd64", "arm64"],
       "disposition": "accepted-known-upstream-finding-for-local-evaluation-only"
@@ -1708,7 +1761,7 @@
       "package": "util-linux",
       "version": "2.38.1-5+deb12u3",
       "severity": "HIGH",
-      "fixedVersion": null,
+      "fixedVersion": "2.38.1-5+deb12u4",
       "primary": "https://avd.aquasec.com/nvd/cve-2026-53613",
       "architectures": ["amd64", "arm64"],
       "disposition": "accepted-known-upstream-finding-for-local-evaluation-only"
@@ -2219,6 +2272,30 @@
     },
     {
       "image": "redis:8.10.3-trixie@sha256:7671653d5e27b7e1a4cee76b46e63753b36c75b475dc8fcd88d2d31143a258c2",
+      "id": "CVE-2026-136270",
+      "target": "os-pkgs",
+      "package": "libc-bin",
+      "version": "2.41-12+deb13u5",
+      "severity": "HIGH",
+      "fixedVersion": "2.41-12+deb13u6",
+      "primary": "https://avd.aquasec.com/nvd/cve-2026-136270",
+      "architectures": ["amd64", "arm64"],
+      "disposition": "accepted-known-upstream-finding-for-local-evaluation-only"
+    },
+    {
+      "image": "redis:8.10.3-trixie@sha256:7671653d5e27b7e1a4cee76b46e63753b36c75b475dc8fcd88d2d31143a258c2",
+      "id": "CVE-2026-136270",
+      "target": "os-pkgs",
+      "package": "libc6",
+      "version": "2.41-12+deb13u5",
+      "severity": "HIGH",
+      "fixedVersion": "2.41-12+deb13u6",
+      "primary": "https://avd.aquasec.com/nvd/cve-2026-136270",
+      "architectures": ["amd64", "arm64"],
+      "disposition": "accepted-known-upstream-finding-for-local-evaluation-only"
+    },
+    {
+      "image": "redis:8.10.3-trixie@sha256:7671653d5e27b7e1a4cee76b46e63753b36c75b475dc8fcd88d2d31143a258c2",
       "id": "CVE-2026-16742",
       "target": "os-pkgs",
       "package": "libsystemd0",
@@ -2697,6 +2774,5 @@
       "architectures": ["amd64", "arm64"],
       "disposition": "accepted-known-upstream-finding-for-local-evaluation-only"
     }
-  ],
-  "ownerDecisionDate": "2026-12-07"
+  ]
 }

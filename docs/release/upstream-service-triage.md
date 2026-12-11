@@ -52,3 +52,12 @@ Trivy 0.76.2 scanned all six pinned service images for both Linux architectures 
 The guard flagged 18 new high package/advisory matches per architecture in Kafka and Jaeger, including BusyBox, OpenSSL and the Kafka image's Java dependencies. It also flagged five newly reported fixed-version values per architecture for packages retained in PostgreSQL and Redis. The exact services remain pinned to the same digests. The raw reports, report hashes and comparison evidence were retained locally under `artifacts/rc-verification-2026-12-07/`. The AMD64 reports were scanned from platform-specific archives pulled by pinned digest, with archive identities recorded and the original scanner output retained alongside the report that identifies each service by its pinned reference.
 
 The owner reviewed the pending inventory with SHA-256 `48b3c860c9b227b755c4e81e772fbaa1fa9593bf9a449aceaef6956f0a0f3255` and accepted those exact findings for local evaluation. The [inventory](upstream-service-findings.json) records that approval. All 12 reports pass the guard with the updated inventory. New findings or changed fix data still stop preparation for review. The project-owned image checks still require their own successful scan and notice review.
+
+## Advisory refresh, 2026-12-10
+
+Trivy 0.76.2 scanned all six pinned images for Linux AMD64 and ARM64. The vulnerability database was updated at `2026-12-10T19:09:16.908625157Z` and the Java index at `2026-12-10T00:59:47.81308465Z`. The exact reviewed inventory was `dd44fbdd2cb4d8241b49ee1d392ef5fae7911910cf383ab3bb6cfa321ba40818` (SHA-256). This acceptance applies to the unmodified upstream images in the local evaluation environment.
+
+- AMD64 had 6 new high and 0 new critical package/advisory matches, with 9 changes in vendor-reported fixed versions.
+- ARM64 had 6 new high and 0 new critical package/advisory matches, with 9 changes in vendor-reported fixed versions.
+
+The scanner reports retain the installed versions. A vendor fix entry does not change the contents of a pinned image. All 12 reports pass the guard against the refreshed inventory. The separate requirements for project-owned images and protected publication still apply.

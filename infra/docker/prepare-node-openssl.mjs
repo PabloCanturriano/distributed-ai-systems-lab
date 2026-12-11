@@ -185,7 +185,8 @@ if (mode === 'fetch') {
   );
 } else if (mode === 'build') {
   run('./configure', configureArguments, { cwd: source });
-  run('make', ['-j2', 'node'], { cwd: source });
+  // Native ARM64 runners can take more than three hours to finish V8.
+  run('make', ['-j2', 'node'], { cwd: source, timeout: 225 * 60 * 1000 });
 } else {
   const binary = join(source, 'out/Release/node');
   const versions = JSON.parse(

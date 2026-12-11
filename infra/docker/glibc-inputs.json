@@ -1,0 +1,33 @@
+{
+  "version": "2.36-9+deb12u15",
+  "packages": {
+    "amd64": [
+      {
+        "name": "libc6",
+        "snapshot": "80373847bf41cb6ad0b25ce4d5a8e61f29ac4e1b",
+        "size": 2756844,
+        "sha256": "292f3899f35d62b04d97a519d099ed474bcf8208b4c2a367a80ed577810c2064"
+      },
+      {
+        "name": "libc-bin",
+        "snapshot": "c21fe656b779d8654bcfefbe10ab54ef5de8cc51",
+        "size": 609536,
+        "sha256": "3459e7cff90df2252857d38839cd19260b770e92dacca5696a8be4833a726a5f"
+      }
+    ],
+    "arm64": [
+      {
+        "name": "libc6",
+        "snapshot": "83e393456553129505bc99464497d026d36407c5",
+        "size": 2327956,
+        "sha256": "dff0a62dbb82a2ddb37dfd8e5726e283aa69c8fae4863effb06256a3989d154d"
+      },
+      {
+        "name": "libc-bin",
+        "snapshot": "2a162c4932396cf6ce36bcad4e0e4040a539949c",
+        "size": 534784,
+        "sha256": "d3791b6e1a392ec4599093eaa97a6c6adcfefb2016d63bd620327bf3aab089f4"
+      }
+    ]
+  }
+}

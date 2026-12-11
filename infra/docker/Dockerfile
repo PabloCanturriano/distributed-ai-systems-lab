@@ -81,6 +81,9 @@ FROM scratch AS node-backport-evidence
 COPY --from=node-security-build /node-evidence/ /
 
 FROM node:24.22.3-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS runtime-files
+COPY infra/docker/prepare-glibc.mjs infra/docker/glibc-inputs.json infra/docker/kafka-native-policy.mjs /tmp/
+RUN node /tmp/prepare-glibc.mjs fetch
+RUN --network=none node /tmp/prepare-glibc.mjs install
 COPY --from=node-security-build /node-runtime/ /
 COPY infra/docker/prepare-runtime.mjs /tmp/prepare-runtime.mjs
 COPY infra/docker/Dockerfile /tmp/source.Dockerfile

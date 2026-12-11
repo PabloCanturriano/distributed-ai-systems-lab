@@ -13,3 +13,9 @@ The final image has no inherited official-image layers, package installers, shel
 Read-only `ldd` inspection of Node and the pinned Kafka addon found only glibc, libstdc++ and libgcc dependencies. NSS and trust data are retained explicitly. Validate both native architectures, real initialization/migrations, Kafka, DNS/outage recovery, CLI and the full application gate before publication. Unsupported loader dependencies or missing copyright/source records fail the exporter.
 
 The supported console uses Node and the business CLI; interactive shell conveniences in the original vendor image are not a supported runtime interface. The external PostgreSQL, Kafka, Redis and observability service images remain upstream references and require their separate applicability review. This refinement does not certify production security or static native dependency completeness.
+
+## Debian Bookworm glibc security update
+
+The runtime assembly stage updates glibc to Debian Bookworm security version `2.36-9+deb12u15` for [CVE-2026-136270](https://security-tracker.debian.org/tracker/CVE-2026-136270). Both supported architectures use the matching Debian `libc6` and `libc-bin` packages from Debian Snapshot. The pinned size and SHA-256 of each package were verified against Debian's signed Bookworm security index. The build verifies those pins and confirms the installed package versions and architecture after offline installation.
+
+The export still selects only its existing files. The shipped dpkg records and corresponding-source manifest reflect the updated `libc6`; Debian installer tools and `libc-bin` are left in the assembly stage. The updated runtime must pass the same native integration tests, image scans and source-archive checks before publication.

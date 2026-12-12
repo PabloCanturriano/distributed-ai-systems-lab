@@ -20,7 +20,7 @@ The coordinator publishes fictional keyed records and verifies acknowledgement r
 
 Checks cover sequential partition dispatch, no automatic commits across a declared 6.5-second observation window, SIGKILL redelivery, explicit next-offset commit/restart, unfinished-callback disconnect, two-member rebalance while blocked, disabled automatic topic creation, bounded publication failure and recovery of existing clients after broker restart. Native SDK logging is explicitly configured at level 0. Captured consumer, probe and broker logs are checked for fixture payload/key/secret markers.
 
-These are transport checkpoints, not SQL admission transactions. No ticket tables, outbox/inbox, quarantine, job execution, schemas, telemetry or application readiness are implemented. See [scope approval](../../docs/adr/0005-kafka-client-compatibility-gate.md) and [actual evidence/limitations](../../docs/quality/reviews/0010-kafka-client-compatibility.md).
+These are transport checkpoints, not SQL admission transactions. No ticket tables, outbox/inbox, quarantine, job execution, schemas, telemetry or application readiness are implemented. See [scope approval](../../docs/adr/0005-kafka-client-compatibility-gate.md) and [actual evidence/limitations](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0010-kafka-client-compatibility.md).
 
 ## Dependency inspection
 

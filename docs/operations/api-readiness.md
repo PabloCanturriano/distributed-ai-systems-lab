@@ -52,4 +52,4 @@ npm run test:containers
 
 The Compose harness tests readiness 200→503→200 through dependency stop/start and pause/resume while liveness remains 200. It verifies unchanged API identity/restart count, safe response bodies, shutdown during reconnection, credential/data preservation, and secret absence in captured stdout/stderr logs. It operates only on its unique test project.
 
-See [review evidence](../quality/reviews/0007-api-readiness.md) for exact versions, red/green results, audit findings, and remaining limitations.
+See [review evidence](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0007-api-readiness.md) for exact versions, red/green results, audit findings, and remaining limitations.

@@ -1,10 +1,10 @@
 # ADR-0006: Integrate the evaluated client into an opt-in local outbox relay
 
-Status: bounded local application-client integration explicitly approved by the owner on 2026-11-20. The exact implementation patch was approved and committed as `4723309`; [review 0015](../quality/reviews/0015-local-kafka-relay.md) records actual evidence. ADR-0005 authorized only the experiment; approval of its test patch did not adopt the SDK in applications.
+Status: bounded local application-client integration explicitly approved by the owner on 2026-11-20. The exact implementation patch was approved and committed as `4723309`; [review 0015](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0015-local-kafka-relay.md) records actual evidence. ADR-0005 authorized only the experiment; approval of its test patch did not adopt the SDK in applications.
 
 ## Context and decision
 
-The [Confluent client experiment](../quality/reviews/0010-kafka-client-compatibility.md) passed its Linux arm64 transport cases. The [outbox protocol](../quality/reviews/0014-outbox-publication.md) now supplies database-owned claims and acknowledgement fencing. Connecting those pieces requires approving the application client choice deferred by ADR-0002/0005.
+The [Confluent client experiment](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0010-kafka-client-compatibility.md) passed its Linux arm64 transport cases. The [outbox protocol](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0014-outbox-publication.md) now supplies database-owned claims and acknowledgement fencing. Connecting those pieces requires approving the application client choice deferred by ADR-0002/0005.
 
 Use `@confluentinc/kafka-javascript` 1.11.0 behind the existing `OutboxPublisher` interface for a trusted local publisher only. This replaces the KafkaJS choice for that adapter, not its at-least-once semantics. Recheck releases/advisories before installation; a changed candidate version requires explicit review. The native/OS inventory and scanning gaps from the experiment remain open release gates, not a security-clean adoption claim.
 

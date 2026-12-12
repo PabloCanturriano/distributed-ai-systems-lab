@@ -1,10 +1,10 @@
 # ADR-0007: Integrate the native client with durable scheduling admission
 
-Status: bounded native-consumer architecture explicitly approved by the owner on 2026-11-20. The exact implementation was approved, committed as `df155ba` and pushed; [review 0017](../quality/reviews/0017-local-scheduling-consumer.md) records evidence. ADR-0006 adopted the SDK only for publication; this approval extends it to the consumer described here.
+Status: bounded native-consumer architecture explicitly approved by the owner on 2026-11-20. The exact implementation was approved, committed as `df155ba` and pushed; [review 0017](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0017-local-scheduling-consumer.md) records evidence. ADR-0006 adopted the SDK only for publication; this approval extends it to the consumer described here.
 
 ## Context and decision
 
-[ADR-0001](0001-durable-ai-execution.md) approves the inbox/job handoff. Its [SQL implementation](../quality/reviews/0016-scheduling-admission.md) prepares durable admission independently of broker callbacks. The remaining client choice is to extend `@confluentinc/kafka-javascript` 1.11.0 to a local consumer, using the already pinned native artifacts and the promisified API. Recheck metadata/advisories before implementation; a changed candidate requires review.
+[ADR-0001](0001-durable-ai-execution.md) approves the inbox/job handoff. Its [SQL implementation](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0016-scheduling-admission.md) prepares durable admission independently of broker callbacks. The remaining client choice is to extend `@confluentinc/kafka-javascript` 1.11.0 to a local consumer, using the already pinned native artifacts and the promisified API. Recheck metadata/advisories before implementation; a changed candidate requires review.
 
 ## Approved bounded implementation
 

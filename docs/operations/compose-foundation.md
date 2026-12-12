@@ -62,7 +62,7 @@ npm run test:compose
 
 The host-side test needs Node 24 and Docker Compose. It creates a unique isolated project, uses an ephemeral loopback API port, verifies named-volume persistence and scoped mounts, then deliberately removes only that test installation's files to exercise failure gates. It verifies known generated secrets are absent from captured logs using hashes and never prints them. Cleanup removes only its project's containers, networks, volumes, and local service image tags. Build caches/base images remain.
 
-See [review evidence](../quality/reviews/0006-compose-foundation.md) for exact versions, actual checks, and limitations.
+See [review evidence](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0006-compose-foundation.md) for exact versions, actual checks, and limitations.
 
 ## Opt-in local publication relay
 
@@ -87,7 +87,7 @@ docker compose --profile messaging stop relay
 docker compose --profile messaging down
 ```
 
-`--wait` verifies dependency gates but is not a relay-delivery readiness probe. See [review 0015](../quality/reviews/0015-local-kafka-relay.md) for actual platform, failure and delivery evidence. Using the same profile when stopping/removing the stack includes its relay container. Volumes are retained by the operational `down` command.
+`--wait` verifies dependency gates but is not a relay-delivery readiness probe. See [review 0015](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0015-local-kafka-relay.md) for actual platform, failure and delivery evidence. Using the same profile when stopping/removing the stack includes its relay container. Volumes are retained by the operational `down` command.
 
 ## Opt-in scheduling consumer
 
@@ -103,11 +103,11 @@ npm run test:consumer
 CONSUMER_TEST_PLATFORM=linux/amd64 npm run test:consumer
 ```
 
-The smoke suite covers real HTTP -> relay -> consumer -> durable job, independent group-offset inspection, duplicate identities, quarantine, PostgreSQL outage, shutdown, and a host-killed SQL-before-offset checkpoint during rebalance. Test actors/producer fixtures run only in disposable containers and are not copied into application images. See [review 0017](../quality/reviews/0017-local-scheduling-consumer.md). This adds no executor, answer/result generation or replay.
+The smoke suite covers real HTTP -> relay -> consumer -> durable job, independent group-offset inspection, duplicate identities, quarantine, PostgreSQL outage, shutdown, and a host-killed SQL-before-offset checkpoint during rebalance. Test actors/producer fixtures run only in disposable containers and are not copied into application images. See [review 0017](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0017-local-scheduling-consumer.md). This adds no executor, answer/result generation or replay.
 
 ## Execution ownership development boundary
 
-The [ownership patch](../quality/reviews/0018-execution-ownership.md) prepares a PostgreSQL protocol for consumer-created jobs: claim with a 30-second lease, renew while current, reschedule classified transient failure with bounded jitter, and atomically fail/exhaust the job with one failure outbox record. No executor process polls jobs yet, and this patch does not generate or persist successful answers.
+The [ownership patch](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0018-execution-ownership.md) prepares a PostgreSQL protocol for consumer-created jobs: claim with a 30-second lease, renew while current, reschedule classified transient failure with bounded jitter, and atomically fail/exhaust the job with one failure outbox record. No executor process polls jobs yet, and this patch does not generate or persist successful answers.
 
 Its integration tests use authenticated non-admin worker sessions. `npm run test:consumer` additionally invokes the ownership adapter through a trusted test operator on a real consumer-created job, then verifies the relay publishes the exact terminal event to `tickets.execution-failed.v1` without scheduling another job. That probe intentionally produces one failed execution; it is not an enabled executor service or a public fault-injection route. The reviewed completion patch below adds terminal HTTP reads for supported stored results/failures; inconsistent terminal rows still fail closed.
 
@@ -120,7 +120,7 @@ The future executor loop must own the five-second heartbeat cadence, monotonic 6
 
 ## Fenced simulated completion and terminal HTTP reads
 
-The [completion patch](../quality/reviews/0019-simulated-completions.md) prepares `ExecutionOwnership.complete` and terminal `GET /v1/tickets/{id}` reads. A current attempt can atomically store a bounded simulated `insufficient_evidence` answer, finish its attempt/job and mark the execution completed. Results are immutable and scoped to the exact execution/job/attempt. The API returns `providerMode: simulated`, the server-owned attempt count, and empty citation/tool-call arrays. It does not claim model inference or supported citations. Allowlisted stored failures also become readable through the authenticated GET route.
+The [completion patch](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0019-simulated-completions.md) prepares `ExecutionOwnership.complete` and terminal `GET /v1/tickets/{id}` reads. A current attempt can atomically store a bounded simulated `insufficient_evidence` answer, finish its attempt/job and mark the execution completed. Results are immutable and scoped to the exact execution/job/attempt. The API returns `providerMode: simulated`, the server-owned attempt count, and empty citation/tool-call arrays. It does not claim model inference or supported citations. Allowlisted stored failures also become readable through the authenticated GET route.
 
 `npm run test:consumer` exercises both terminal reads for the three tenant roles and verifies another tenant receives 404. Its completion is invoked by a trusted test operator after real Kafka admission. No automatic executor service or model adapter is activated by this patch; submitting a normal ticket still queues work until a reviewed caller claims and finishes it. The future loop must provide heartbeat, attempt deadline and classified failure handling around the completion boundary.
 
@@ -129,7 +129,7 @@ The API image requires the eighth migration for its joined read projection; Comp
 
 ## Automatic simulated execution (prepared for review)
 
-The [automatic executor patch](../quality/reviews/0020-automatic-executor.md) supersedes the earlier slices' manual-completion boundary. Start the complete opt-in workflow with:
+The [automatic executor patch](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0020-automatic-executor.md) supersedes the earlier slices' manual-completion boundary. Start the complete opt-in workflow with:
 
 ```sh
 docker compose --profile messaging --profile execution up --build --detach --wait --wait-timeout 180

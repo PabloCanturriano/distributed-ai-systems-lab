@@ -71,7 +71,7 @@ Use a stable key and the same expected generation when retrying a lost response.
 
 The audit record, receipt, new execution, pointer change and outbox commit together. Internal audit records store actor, old/new generation and originating request ID, with no credential, question or answer payload. This batch adds no public history/audit or quarantine-repair endpoint. Client timeout does not establish that a replay failed to commit; keep the same key to resolve an uncertain outcome.
 
-`npm run test:replay` creates a real failed first generation via a trusted test-only worker actor after Kafka admission, then exercises the public operator replay/CLI. It proves the second generation stays queued with the consumer stopped and finishes through Kafka after restart, with history preserved. The actor is not copied into application images or exposed through the API. See [batch evidence and proposed commits](../quality/reviews/0022-ticket-replay-batch.md).
+`npm run test:replay` creates a real failed first generation via a trusted test-only worker actor after Kafka admission, then exercises the public operator replay/CLI. It proves the second generation stays queued with the consumer stopped and finishes through Kafka after restart, with history preserved. The actor is not copied into application images or exposed through the API. See [batch evidence and proposed commits](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0022-ticket-replay-batch.md).
 
 
 ## Observed response-before-persistence crash

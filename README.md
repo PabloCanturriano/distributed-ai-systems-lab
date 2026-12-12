@@ -10,7 +10,7 @@ An event-driven support backend that turns a ticket into a tenant-scoped, cited 
 - [Architecture overview](docs/architecture/overview.md) explains the API, durable job state, outbox relay, Kafka consumer, and detached executor.
 - [Acceptance evidence](docs/quality/phase6.md#single-build-candidate-verification) records the checks, results, and release status.
 
-The source-built ARM64 candidate passed **17 acceptance controls**, including real PostgreSQL and Kafka, failure recovery, and tracing. Its eight application images passed the local review with zero high or critical findings in the recorded scan. The public evaluation release is in preparation. [Release status](docs/release/publication.md)
+The [v0.1.0-rc.1 prerelease](https://github.com/PabloCanturriano/distributed-ai-systems-lab/releases/tag/v0.1.0-rc.1) includes eight public, digest-pinned application images for AMD64 and ARM64. Both platforms passed the published-image reviewer journey, including anonymous pulls, cited tenant demos, duplicate receipts, and executor recovery. [Release evidence](https://github.com/PabloCanturriano/distributed-ai-systems-lab/actions/runs/48920968953)
 
 ## Follow a ticket
 

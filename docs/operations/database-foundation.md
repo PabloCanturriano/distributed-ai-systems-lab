@@ -43,4 +43,4 @@ Tests use Jest's separate integration configuration, the ESM migration package, 
 
 Testcontainers starts pinned PostgreSQL 17/pgvector on a randomly assigned loopback-only port, with a random administrative password. Permission assertions use separate authenticated non-admin test logins, each restricted to its target privilege role. The harness closes its clients, stops only its own container, and removes its temporary failure-migration directory. Testcontainers' cleanup helper has host-operator authority; no application image receives a Docker socket.
 
-See [review evidence](../quality/reviews/0004-database-foundation.md) for exact versions, failure/recovery results, and remaining security findings.
+See [review evidence](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0004-database-foundation.md) for exact versions, failure/recovery results, and remaining security findings.

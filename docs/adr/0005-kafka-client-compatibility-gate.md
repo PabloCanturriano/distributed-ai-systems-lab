@@ -1,10 +1,10 @@
 # ADR-0005: Evaluate the Confluent JavaScript client before application messaging
 
-Status: bounded evaluation explicitly approved by the owner on 2026-11-19. The experimental implementation was approved and committed; see [results](../quality/reviews/0010-kafka-client-compatibility.md). Application SDK adoption/wiring remains outside this approval; [ADR-0006](0006-local-kafka-relay.md) proposes that next bounded step.
+Status: bounded evaluation explicitly approved by the owner on 2026-11-19. The experimental implementation was approved and committed; see [results](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0010-kafka-client-compatibility.md). Application SDK adoption/wiring remains outside this approval; [ADR-0006](0006-local-kafka-relay.md) proposes that next bounded step.
 
 ## Context
 
-The persistent Kafka 4.4.0 broker is implemented, but the application has no producer or consumer. ADR-0002 requires maintenance and compatibility evidence before pinning KafkaJS. The [client review](../quality/reviews/0009-kafka-client-selection.md) records current metadata and concludes that the old stable release leaves an unresolved maintenance risk; no technical incompatibility has been proven.
+The persistent Kafka 4.4.0 broker is implemented, but the application has no producer or consumer. ADR-0002 requires maintenance and compatibility evidence before pinning KafkaJS. The [client review](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0009-kafka-client-selection.md) records current metadata and concludes that the old stable release leaves an unresolved maintenance risk; no technical incompatibility has been proven.
 
 Confluent's client has a more recent stable release and documented Node 24 support, with additional native packaging costs. Changing the adapter's SDK warrants explicit architecture review rather than a silent dependency substitution.
 

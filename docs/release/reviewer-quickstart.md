@@ -2,6 +2,22 @@
 
 Status: locally verified with the candidate source by `npm run test:quickstart` on 2026-11-25. Both tenant demos, duplicate receipt and queued-work recovery passed; owned resources were cleaned up. Application services and CLI run inside the pinned Docker images. The optional automated driver uses Node built-ins and Git on the host; the manual journey below requires Git and a working Docker Engine/Compose installation, not host application packages or compiled output.
 
+## Try the published images
+
+With Git, Node 24, Docker Engine, and Compose installed, run this from the tagged source. The driver uses public images by digest and requires no dependency installation or registry login. The small Kafka initialization image is built locally.
+
+```sh
+git clone --branch v0.1.0-rc.1 --depth 1 https://github.com/PabloCanturriano/distributed-ai-systems-lab.git
+cd distributed-ai-systems-lab
+mkdir -p artifacts
+curl -fL https://github.com/PabloCanturriano/distributed-ai-systems-lab/releases/download/v0.1.0-rc.1/published-manifest.json -o artifacts/published-manifest.json
+node scripts/quickstart-smoke.mjs --images artifacts/published-manifest.json
+```
+
+The [prerelease](https://github.com/PabloCanturriano/distributed-ai-systems-lab/releases/tag/v0.1.0-rc.1) includes the manifest and full architecture-specific evidence bundles.
+
+## Run from source
+
 Run from a fresh checkout using fictional data. The default API publication is loopback port 3000. Set `LAB_API_PORT` to another free loopback port if needed.
 
 ```sh

@@ -104,7 +104,7 @@ These are future acceptance criteria, not passing test results.
 
 ## Architecture review
 
-The [documentation map](../README.md) links the detailed contracts, relational model, threat model, AI/tool design, CLI, runtime limits, and focused ADRs. The [review checklist](review.md) records the owner approval gate.
+The [documentation map](../README.md) links the detailed contracts, relational model, threat model, AI/tool design, CLI, runtime limits, and focused ADRs. The [review checklist](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/architecture/review.md) records the owner approval gate.
 
 Library/profile/runtime choices are proposed in those documents. Exact dependency pins, SQL, compatibility, privileges, and resource measurements require implementation evidence rather than assumed success. Optional real-provider selection remains scoped to its feature.
 

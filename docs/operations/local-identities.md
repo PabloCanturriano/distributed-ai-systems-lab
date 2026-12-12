@@ -1,6 +1,6 @@
 # Persistent fictional identities
 
-Status: trusted identity seeding is implemented and verified against PostgreSQL 17.12 and macOS private files. The [Compose foundation](compose-foundation.md) now wires database login provisioning and private credential volumes. [HTTP bearer authentication](../quality/reviews/0012-authenticated-ticket-http.md) is prepared for review; the CLI remains future work.
+Status: trusted identity seeding is implemented and verified against PostgreSQL 17.12 and macOS private files. The [Compose foundation](compose-foundation.md) now wires database login provisioning and private credential volumes. [HTTP bearer authentication](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0012-authenticated-ticket-http.md) is prepared for review; the CLI remains future work.
 
 ## Provisioning operation
 
@@ -34,4 +34,4 @@ npm ci --ignore-scripts
 npm run test:database
 ```
 
-Tests create only fictional data and random credentials in temporary private host directories and an isolated database, then remove their own resources. They assert safe result objects and compare hashes rather than printing raw secret values. See [review evidence](../quality/reviews/0005-local-identities.md) for precise coverage and limitations.
+Tests create only fictional data and random credentials in temporary private host directories and an isolated database, then remove their own resources. They assert safe result objects and compare hashes rather than printing raw secret values. See [review evidence](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0005-local-identities.md) for precise coverage and limitations.

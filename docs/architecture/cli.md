@@ -1,6 +1,6 @@
 # CLI contract and reviewer journey
 
-Status: `demo`, `ticket create/get/wait`, identity selection, deadlines and JSON output are committed; see [review 0021](../quality/reviews/0021-ticket-cli.md). `ticket replay` with explicit generation/key and operator authorization is committed in [review 0022](../quality/reviews/0022-ticket-replay-batch.md). The phase-3 working tree adds an API duplicate scenario, a scenario catalog and a fixed host runner; evaluation remains proposed. No released environment is claimed.
+Status: `demo`, `ticket create/get/wait`, identity selection, deadlines and JSON output are committed; see [review 0021](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0021-ticket-cli.md). `ticket replay` with explicit generation/key and operator authorization is committed in [review 0022](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0022-ticket-replay-batch.md). The phase-3 working tree adds an API duplicate scenario, a scenario catalog and a fixed host runner; evaluation remains proposed. No released environment is claimed.
 
 ## First-run journey
 

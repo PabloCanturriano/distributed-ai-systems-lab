@@ -52,7 +52,7 @@ The non-root CLI image contains Commander and Node built-ins, without database/n
 
 The manifest reader requires a private owned directory, a small owned regular 0600 file opened without following a leaf symlink, the supported fixture version, six distinct known aliases/lookup IDs and canonical secrets. The seed process verifies fixture/database digests; the CLI validates digest format and structure, not database consistency. Trusted host-managed ancestor paths remain part of the local trust boundary.
 
-`npm run test:cli` creates and removes only its own disposable Compose project. It exercises the real CLI image through API → relay → Kafka → consumer → executor → HTTP result, with idempotency, isolation, deadline/permission/transport failures, private mount inspection and secret-free output checks. Separate tests use real loopback HTTP to prove redirect refusal, partial-response retry and stalled-body cancellation. See [review 0021](../quality/reviews/0021-ticket-cli.md) for actual results and limits.
+`npm run test:cli` creates and removes only its own disposable Compose project. It exercises the real CLI image through API → relay → Kafka → consumer → executor → HTTP result, with idempotency, isolation, deadline/permission/transport failures, private mount inspection and secret-free output checks. Separate tests use real loopback HTTP to prove redirect refusal, partial-response retry and stalled-body cancellation. See [review 0021](https://github.com/PabloCanturriano/distributed-ai-systems-lab/blob/a17933eae69da898dc4cd195fdad5f8172e0b91c/docs/quality/reviews/0021-ticket-cli.md) for actual results and limits.
 
 
 ## Cited offline demo (phase 4)

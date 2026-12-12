@@ -36,6 +36,12 @@ Keep the failing-test step local. Each implementation commit should include its 
 
 During the design phase, define acceptance scenarios only. Executable tests and test infrastructure remain subject to the architecture approval gate. TDD is not required for documentation, generated artifacts, or configuration changes that have no meaningful behavioral test.
 
+## Formatting
+
+Use `npm run format` to format TypeScript, JavaScript, JSON and YAML with the repository's pinned Prettier version. `npm run format:check` runs in Foundation. Configure your editor to read `.editorconfig` for indentation, end-of-line whitespace and a final newline throughout the repository.
+
+Prettier's current configuration does not parse C, shell, SQL or Dockerfiles. Review the spacing in those files as part of any change and use the existing language-specific checks to verify that formatting preserves behavior.
+
 ## Validation expectations
 
 Match verification to the risk of the change:
